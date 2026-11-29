@@ -60,7 +60,7 @@ export default async function FavoritesPage() {
                     </Link>
                   </td>
                   <td className="px-4 py-3 text-[#1e293b]">
-                    {r.vehicle.mileage != null ? `${r.vehicle.mileage.toLocaleString("en-US")} mi` : "N/A"}
+                    {r.vehicle.mileage != null ? `${r.vehicle.mileage.toLocaleString("en-US")} km` : "N/A"}
                   </td>
                   <td className="px-4 py-3 text-[#64748b]">
                     {r.vehicle.fuelType ?? "Gasoline"} / {r.vehicle.transmission ?? "Automatic"}

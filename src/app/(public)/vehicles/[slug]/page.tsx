@@ -35,7 +35,7 @@ export async function generateMetadata({
   const lot = cleanLot(v.lotNumber);
   return {
     title: `Lot ${lot} | ${v.year} ${v.make} ${v.model} ${v.trim ?? ""}`.replace(/\s+/g, " "),
-    description: `Lot ${lot}: ${v.make} ${v.model} ${v.year}, mileage ${v.mileage?.toLocaleString("en-US")} mi. Online vehicle auctions.`,
+    description: `Lot ${lot}: ${v.make} ${v.model} ${v.year}, mileage ${v.mileage?.toLocaleString("en-US")} km. Online vehicle auctions.`,
   };
 }
 
@@ -91,7 +91,7 @@ export default async function VehiclePage({
   const facts: { label: string; value: string }[] = [
     v.mileage != null && {
       label: "Odometer",
-      value: `${v.mileage.toLocaleString("en-US")} mi (Actual)`,
+      value: `${v.mileage.toLocaleString("en-US")} km`,
     },
     v.transmission && {
       label: "Transmission",

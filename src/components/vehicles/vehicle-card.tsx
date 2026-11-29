@@ -8,7 +8,7 @@ function formatLotNumber(num: string) {
 }
 
 function formatMiles(n: number | null) {
-  return n == null ? "N/A" : `${n.toLocaleString("en-US")} mi`;
+  return n == null ? "N/A" : `${n.toLocaleString("en-US")} km`;
 }
 
 export function VehicleCard({ v }: { v: VC }) {
@@ -20,7 +20,7 @@ export function VehicleCard({ v }: { v: VC }) {
   return (
     <div className="flex flex-col justify-between border border-[#cbd5e1] bg-white text-[#1e293b]">
       <div>
-        <div className="flex items-center justify-between border-b border-[#cbd5e1] bg-[#f8fafc] px-3 py-1.5 text-xs">
+        <div className="flex items-center justify-between px-3 py-1.5 text-xs">
           <span className="font-bold text-[#0b3b60]">
             Lot {cleanLotNum}
           </span>
@@ -66,7 +66,7 @@ export function VehicleCard({ v }: { v: VC }) {
             </Link>
           </h3>
 
-          <div className="mt-2.5 space-y-1 border-t border-[#f1f5f9] pt-2 text-xs text-[#475569]">
+          <div className="mt-2 space-y-1 text-xs text-[#475569]">
             <div className="flex justify-between">
               <span className="text-[#64748b]">Odometer:</span>
               <span className="font-bold text-[#1e293b]">{formatMiles(v.mileage)}</span>
@@ -83,7 +83,7 @@ export function VehicleCard({ v }: { v: VC }) {
         </div>
       </div>
 
-      <div className="border-t border-[#cbd5e1] bg-[#f8fafc] p-3 text-xs">
+      <div className="p-3 text-xs">
         {v.auction && (live || scheduled) ? (
           <div>
             <div className="flex items-baseline justify-between">
@@ -104,6 +104,11 @@ export function VehicleCard({ v }: { v: VC }) {
                   <Countdown endsAt={v.auction.endsAt} className="tnum" />
                 </div>
               )}
+              {scheduled && (
+                <span className="font-bold text-[#b45309]">
+                  Starts {new Date(v.auction.startsAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                </span>
+              )}
             </div>
           </div>
         ) : buyNow ? (
@@ -122,7 +127,7 @@ export function VehicleCard({ v }: { v: VC }) {
           <div>
             <div className="flex items-baseline justify-between">
               <span className="text-[11px] font-bold uppercase text-[#64748b]">
-                Estimated Value:
+                {v.auction?.currentBid != null ? "Final Bid:" : "Starting Bid:"}
               </span>
               <span className="tnum font-bold text-base text-[#0b3b60]">
                 {formatMoney(

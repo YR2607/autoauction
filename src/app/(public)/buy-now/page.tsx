@@ -47,7 +47,7 @@ export default async function BuyNowPage({
     <div className="min-h-screen bg-[#eaedf1] text-[#1e293b]">
       <SiteHeader />
 
-      <div className="border-b border-[#cbd5e1] bg-white py-2">
+      <div className="bg-white py-2">
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 sm:px-6 text-xs text-[#64748b]">
           <Link href="/" className="hover:text-[#0b3b60]">Home</Link>
           <ChevronRight className="h-3 w-3" />
@@ -56,7 +56,7 @@ export default async function BuyNowPage({
       </div>
 
       <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6">
-        <div className="mb-4 border-b border-[#cbd5e1] pb-3">
+        <div className="mb-4 pb-3">
           <h1 className="text-2xl font-black uppercase tracking-wider text-[#051a2e]">
             Buy It Now Vehicles
           </h1>

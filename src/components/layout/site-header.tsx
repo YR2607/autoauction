@@ -9,9 +9,8 @@ import { Shield, User, Globe, HelpCircle } from "lucide-react";
 
 const mainLinks = [
   { href: "/vehicles", label: "Find Vehicles" },
-  { href: "/auctions", label: "Live Auctions", badge: "LIVE" },
+  { href: "/auctions", label: "Live Auctions" },
   { href: "/buy-now", label: "Buy Now" },
-  { href: "/#how-it-works", label: "How It Works" },
 ];
 
 export async function SiteHeader() {
@@ -19,7 +18,7 @@ export async function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-md">
-      <div className="bg-[#051a2e] text-[#cbd5e1] border-b border-[#0f2e4d]">
+      <div className="bg-[#051a2e] text-[#cbd5e1]">
         <div className="mx-auto flex h-7 max-w-7xl items-center justify-between px-3 text-[11px] sm:px-6">
           <div className="flex items-center gap-4">
             <span className="font-semibold text-white/80">Online Vehicle Auctions</span>
@@ -32,14 +31,14 @@ export async function SiteHeader() {
             <span className="text-white/40">|</span>
             <span className="font-bold text-white">EN</span>
             <span className="text-white/40">|</span>
-            <Link href="/#how-it-works" className="hover:text-white flex items-center gap-1">
+            <Link href="/legal/terms" className="hover:text-white flex items-center gap-1">
               <HelpCircle className="h-3 w-3" /> Help
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="bg-[#0b3b60] border-b border-[#072a47]">
+      <div className="bg-[#0b3b60]">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-3 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center" aria-label="AutoAuction Home">
             <Logo inverted className="h-10 w-auto" />
@@ -90,23 +89,22 @@ export async function SiteHeader() {
         </div>
       </div>
 
-      <div className="bg-[#072a47] border-b border-[#051a2e]">
+      <div className="bg-[#072a47]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-3 sm:px-6">
           <NavLinks links={mainLinks} />
 
           <div className="hidden lg:flex items-center gap-4 text-xs font-bold uppercase text-[#cbd5e1] py-1">
-            <span className="text-[#86efac]">● Online Bidding 24/7</span>
-            <Link href="/vehicles?saleType=BUY_NOW" className="hover:text-white">
-              Buy It Now
+            <Link href="/auctions?auctionStatus=ended" className="hover:text-white">
+              Auction Results
             </Link>
-            <Link href="/vehicles?auctionStatus=LIVE" className="hover:text-[#ffb81c]">
-              Hot Auctions
+            <Link href="/sell" className="hover:text-[#ffb81c]">
+              Sell a Vehicle
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="md:hidden bg-[#072a47] px-3 py-2 border-t border-[#051a2e]">
+      <div className="md:hidden bg-[#072a47] px-3 py-2">
         <SearchBar placeholder="Make, model, VIN or lot number..." />
       </div>
     </header>

@@ -48,7 +48,7 @@ export default async function VehiclesPage({
     <div className="min-h-screen bg-[#eaedf1] text-[#1e293b]">
       <SiteHeader />
 
-      <div className="border-b border-[#cbd5e1] bg-white py-2">
+      <div className="bg-white py-2">
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 sm:px-6 text-xs text-[#64748b]">
           <Link href="/" className="hover:text-[#0b3b60]">Home</Link>
           <ChevronRight className="h-3 w-3" />
@@ -63,7 +63,7 @@ export default async function VehiclesPage({
       </div>
 
       <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6">
-        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#cbd5e1] pb-3">
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3">
           <div>
             <h1 className="text-xl font-black uppercase tracking-wider text-[#0b3b60]">
               Vehicle Search & Auction Catalog

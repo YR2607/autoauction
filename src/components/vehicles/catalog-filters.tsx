@@ -29,7 +29,7 @@ const FILTER_LABELS: Record<string, (v: string) => string> = {
   yearFrom: (v) => `Year ≥ ${v}`,
   yearTo: (v) => `Year ≤ ${v}`,
   priceMax: (v) => `≤ ${Number(v).toLocaleString("en-US")} €`,
-  mileageMax: (v) => `≤ ${Number(v).toLocaleString("en-US")} mi`,
+  mileageMax: (v) => `≤ ${Number(v).toLocaleString("en-US")} km`,
   fuelType: (v) => `Fuel: ${v}`,
   transmission: (v) => `Trans: ${v}`,
   bodyType: (v) => `Body: ${v}`,
@@ -200,7 +200,7 @@ export function FiltersPanel({
         </FilterGroup>
 
         <FilterGroup label="Mileage" summary={g("mileageMax") ? `≤ ${Number(g("mileageMax")).toLocaleString("en-US")}` : undefined} defaultOpen={!!g("mileageMax")}>
-          <Label>Max mileage (mi / km)</Label>
+          <Label>Max mileage (km)</Label>
           <Input
             type="number"
             defaultValue={g("mileageMax")}

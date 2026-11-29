@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { AdminBreadcrumb } from "@/components/admin/admin-breadcrumb";
+import { Logo } from "@/components/layout/logo";
 import { pendingOrderRows } from "@/features/admin/queries";
 import { db, schema } from "@/lib/db";
 import { eq } from "drizzle-orm";
@@ -23,8 +24,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <header className="sticky top-0 z-40 border-b border-[#072a47] bg-[#0b3b60] text-white">
         <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <Link href="/admin" className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-none bg-[#ffb81c] text-[#051a2e] text-xs font-black">A</span>
+            <Link href="/admin" className="flex items-center gap-2.5">
+              <Logo inverted className="h-8 w-auto" />
               <span className="text-base font-black tracking-tight text-white">AutoAuction <span className="text-white/60 font-bold">Admin</span></span>
             </Link>
           </div>

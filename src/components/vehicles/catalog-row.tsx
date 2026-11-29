@@ -75,7 +75,7 @@ export function CatalogRow({ v }: { v: VehicleCard }) {
           </span>
           <span className="inline-flex items-center gap-1">
             <Gauge className="h-3 w-3 text-[#94a3b8]" />{" "}
-            {v.mileage != null ? `${v.mileage.toLocaleString("en-US")} mi` : "N/A"}
+            {v.mileage != null ? `${v.mileage.toLocaleString("en-US")} km` : "N/A"}
           </span>
           {v.fuelType && (
             <span className="inline-flex items-center gap-1">

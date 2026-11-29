@@ -4,15 +4,13 @@ import { siteConfig } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-14 border-t-2 border-[#ffb81c] bg-[#051a2e] text-[#cbd5e1] text-xs">
-      <div className="border-b border-white/10 bg-[#072a47]/60 py-3">
+    <footer className="mt-6 border-t-2 border-[#ffb81c] bg-[#051a2e] text-[#cbd5e1] text-xs">
+      <div className="bg-[#072a47]/60 py-3">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-3 sm:px-6">
           <span className="font-bold uppercase tracking-wider text-white">
             Online Vehicle Auction Platform
           </span>
           <div className="flex flex-wrap items-center gap-4 text-[#94a3b8]">
-            <span>24/7 Online Bidding</span>
-            <span className="text-white/20">|</span>
             <span>Verified Condition Reports and Titles</span>
           </div>
         </div>
@@ -64,7 +62,7 @@ export function SiteFooter() {
         <FooterCol
           title="Support and Rules"
           items={[
-            ["How to Buy at Auction", "/#how-it-works"],
+            ["Sell a Vehicle", "/sell"],
             ["Member Sign In", "/login"],
             ["Register Account", "/register"],
             ["Terms of Service", "/legal/terms"],
@@ -73,7 +71,7 @@ export function SiteFooter() {
         />
       </div>
 
-      <div className="border-t border-white/10 bg-[#031120] py-3 text-[#64748b]">
+      <div className="bg-[#031120] py-3 text-[#64748b]">
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-2 px-3 sm:px-6 text-[11px]">
           <p>
             © {new Date().getFullYear()} AutoAuction Inc. All rights reserved. Bidding conducted under official auction rules.
@@ -96,7 +94,7 @@ function FooterCol({
 }) {
   return (
     <div>
-      <h3 className="font-bold uppercase tracking-wider text-white text-xs border-b border-white/10 pb-1.5 mb-2.5">
+      <h3 className="font-bold uppercase tracking-wider text-white text-xs pb-1 mb-2">
         {title}
       </h3>
       <ul className="space-y-1.5 text-xs text-[#94a3b8]">
