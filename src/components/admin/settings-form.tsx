@@ -33,7 +33,7 @@ export function SettingsForm({
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-none border border-[#cbd5e1] bg-white p-5 text-xs">
+    <form onSubmit={submit} className="space-y-4 rounded-none panel-warm p-5 text-xs">
       {fields.map((f) => (
         <div key={f.key}>
           <Label>{f.label}</Label>

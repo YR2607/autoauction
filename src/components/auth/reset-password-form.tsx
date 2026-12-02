@@ -37,7 +37,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="mt-4 space-y-3 rounded-none border border-[#cbd5e1] bg-white p-5 text-xs">
+    <form onSubmit={submit} className="mt-4 space-y-3 rounded-none panel-warm p-5 text-xs">
       <div>
         <Label htmlFor="password">New Password</Label>
         <Input id="password" name="password" type="password" required minLength={8} autoComplete="new-password" />

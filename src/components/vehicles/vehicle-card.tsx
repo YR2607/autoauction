@@ -18,7 +18,7 @@ export function VehicleCard({ v }: { v: VC }) {
   const cleanLotNum = formatLotNumber(v.lotNumber);
 
   return (
-    <div className="flex flex-col justify-between border border-[#cbd5e1] bg-white text-[#1e293b]">
+    <div className="flex flex-col justify-between border border-[#d8c9aa] bg-[#fffdf8] text-[#1e293b]">
       <div>
         <div className="flex items-center justify-between px-3 py-1.5 text-xs">
           <span className="font-bold text-[#0b3b60]">
@@ -43,7 +43,7 @@ export function VehicleCard({ v }: { v: VC }) {
           </div>
         </div>
 
-        <Link href={`/vehicles/${v.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-[#e2e8f0]">
+        <Link href={`/vehicles/${v.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-[#eadfc7]">
           {v.coverUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -157,7 +157,7 @@ export function VehicleCard({ v }: { v: VC }) {
           ) : (
             <Link
               href={`/vehicles/${v.slug}`}
-              className="block w-full border border-[#cbd5e1] bg-white py-2 text-center text-xs font-bold uppercase tracking-wider text-[#0b3b60] hover:bg-[#f1f5f9]"
+              className="block w-full border border-[#d8c9aa] bg-[#fffdf8] py-2 text-center text-xs font-bold uppercase tracking-wider text-[#0b3b60] hover:bg-[#fbf8f1]"
             >
               View Details
             </Link>

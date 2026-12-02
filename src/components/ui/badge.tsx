@@ -4,7 +4,7 @@ const tones = {
   live: "bg-[#cc0000] text-white font-bold",
   success: "bg-[#15803d] text-white font-bold",
   warning: "bg-[#b45309] text-white font-bold",
-  neutral: "bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1] font-semibold",
+  neutral: "bg-[#fbf8f1] text-[#334155] border border-[#d8c9aa] font-semibold",
   primary: "bg-[#0b3b60] text-white font-bold",
   dark: "bg-[#07223d] text-white font-bold",
 } as const;

@@ -36,16 +36,16 @@ export function Modal({
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn(
-          "w-full rounded-none border-2 border-[#0b3b60] bg-white p-5 outline-none text-xs",
+          "w-full rounded-none border-2 border-[#0b3b60] bg-[#fffdf8] p-5 outline-none text-xs",
           width,
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 id={titleId} className="border-b border-[#cbd5e1] pb-2 text-sm font-bold uppercase tracking-wider text-[#0b3b60]">
+        <h3 id={titleId} className="border-b border-[#eadfc7] pb-2 text-sm font-bold uppercase tracking-wider text-[#0b3b60]">
           {title}
         </h3>
         <div className="mt-3 text-xs leading-relaxed text-[#334155]">{children}</div>
-        {footer && <div className="mt-5 flex justify-end gap-2 border-t border-[#f1f5f9] pt-3">{footer}</div>}
+        {footer && <div className="mt-5 flex justify-end gap-2 border-t border-[#eadfc7] pt-3">{footer}</div>}
       </div>
     </div>
   );

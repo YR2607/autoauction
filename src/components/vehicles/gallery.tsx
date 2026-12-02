@@ -27,7 +27,7 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
 
   if (!images.length)
     return (
-      <div className="flex aspect-[16/10] items-center justify-center rounded-none bg-[#e2e8f0] text-xs text-[#94a3b8]">
+      <div className="flex aspect-[16/10] items-center justify-center rounded-none bg-[#eadfc7] text-xs text-[#94a3b8]">
         No photos available
       </div>
     );

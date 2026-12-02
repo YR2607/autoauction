@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { siteConfig } from "@/lib/site";
 import { ArrowRight } from "lucide-react";
+import { ArabicStar, ArabicLabel } from "@/components/ui/arabic-accent";
 
 export const metadata: Metadata = {
   title: "Sell your car",
@@ -17,9 +18,13 @@ export default function SellPage() {
       <SiteHeader />
       <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
-            Consignment
-          </p>
+          <div className="flex items-center gap-2.5">
+            <ArabicStar className="text-[#b9872f]" />
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+              Consignment
+            </p>
+            <ArabicLabel>بيع سيارتك</ArabicLabel>
+          </div>
           <h1 className="mt-4 font-display text-[36px] font-medium leading-[1.08] text-ink sm:text-[46px]">
             Sell your vehicle with AutoAuction.
           </h1>
@@ -53,7 +58,7 @@ export default function SellPage() {
               key={s.t}
               className="grid gap-1.5 py-6 sm:grid-cols-[72px_260px_1fr] sm:items-baseline sm:gap-6"
             >
-              <span className="tnum font-display text-[26px] font-medium text-tech/60">
+              <span className="tnum font-display text-[26px] font-medium text-[#b9872f]/70">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h2 className="font-display text-[19px] font-medium text-ink">
@@ -66,7 +71,7 @@ export default function SellPage() {
 
         <div className="mt-12 flex max-w-3xl flex-wrap items-center gap-x-8 gap-y-4 border border-line bg-surface px-6 py-6">
           <div>
-            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-tech">
+            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#9a6b25]">
               Get in touch
             </p>
             <p className="mt-1.5 text-[14.5px] text-graphite/80">

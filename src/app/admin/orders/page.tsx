@@ -69,7 +69,7 @@ export default function OrdersPage() {
           </Card>
         ))}
         {rows.length === 0 && (
-          <p className="rounded-none border border-dashed border-[#cbd5e1] bg-white p-8 text-center text-xs text-[#64748b]">
+          <p className="rounded-none border border-dashed border-[#d8c9aa] bg-[#fffdf8] p-8 text-center text-xs text-[#64748b]">
             No orders yet.
           </p>
         )}

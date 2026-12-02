@@ -21,8 +21,8 @@ export function AdminNav({
 }) {
   const path = usePathname();
   return (
-    <aside className="h-fit rounded-none border border-[#cbd5e1] bg-white p-2 lg:sticky lg:top-[72px]">
-      <nav aria-label="Admin" className="flex gap-1 overflow-x-auto lg:flex-col">
+    <aside className="h-fit min-w-0 rounded-none panel-warm p-2 lg:sticky lg:top-[72px]">
+      <nav aria-label="Admin" className="flex flex-wrap gap-1 lg:flex-col">
         {items.map((i) => {
           const active = i.href === "/admin" ? path === "/admin" : path.startsWith(i.href);
           const n = i.key ? counts[i.key as "approvals" | "orders"] ?? 0 : 0;
@@ -33,7 +33,7 @@ export function AdminNav({
               aria-current={active ? "page" : undefined}
               className={cn(
                 "flex shrink-0 items-center justify-between rounded-none px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-colors",
-                active ? "bg-[#0b3b60] text-white" : "text-[#334155] hover:bg-[#f1f5f9] hover:text-[#0b3b60]",
+                active ? "bg-[#0b3b60] text-white" : "text-[#334155] hover:bg-[#fbf8f1] hover:text-[#0b3b60]",
               )}
             >
               <span>{i.label}</span>

@@ -7,6 +7,7 @@ import { listVehicles, filterOptions } from "@/features/vehicles/queries";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { PageHeading } from "@/components/ui/arabic-accent";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Live Online Auctions | AutoAuction" };
@@ -53,10 +54,10 @@ export default async function AuctionsPage({
   const title = (auctionStatus && STATUS_TITLES[auctionStatus]) || "Online Vehicle Auctions";
 
   return (
-    <div className="min-h-screen bg-[#eaedf1] text-[#1e293b]">
+    <div className="min-h-screen bg-[#f2eee6] text-[#1e293b]">
       <SiteHeader />
 
-      <div className="bg-white py-2">
+      <div className="border-b border-[#e3d5b8] bg-[#fbf8f1] py-2">
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 sm:px-6 text-xs text-[#64748b]">
           <Link href="/" className="hover:text-[#0b3b60]">Home</Link>
           <ChevronRight className="h-3 w-3" />
@@ -66,9 +67,7 @@ export default async function AuctionsPage({
 
       <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6">
         <div className="mb-4 pb-3">
-          <h1 className="text-2xl font-black uppercase tracking-wider text-[#0b3b60]">
-            {title}
-          </h1>
+          <PageHeading title={title} arabic="المزادات" />
           <p className="mt-1 text-xs text-[#64748b]">
             Bid manually in real time during live auctions. Every result is reviewed and confirmed by our team.
           </p>
@@ -76,7 +75,7 @@ export default async function AuctionsPage({
 
         <CatalogLayout options={opts} current={sp} total={total} basePath="/auctions" hideQuickToggles>
           {items.length === 0 ? (
-            <div className="rounded-none border border-[#cbd5e1] bg-white p-10 text-center">
+            <div className="rounded-none panel-warm p-10 text-center">
               <h3 className="text-base font-bold text-[#0b3b60]">No auctions match your criteria</h3>
               <p className="mt-1 text-xs text-[#64748b]">
                 Try widening the filters or check upcoming scheduled auctions.
@@ -92,7 +91,7 @@ export default async function AuctionsPage({
             </div>
           ) : (
             <>
-              <div className="border border-[#cbd5e1] bg-white">
+              <div className="panel-warm">
                 {items.map((v) => (
                   <CatalogRow key={v.id} v={v} />
                 ))}

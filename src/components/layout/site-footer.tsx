@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-6 border-t-2 border-[#ffb81c] bg-[#051a2e] text-[#cbd5e1] text-xs">
+    <footer className="mt-6 border-t-2 border-[#d5aa48] bg-[#051a2e] text-[#cbd5e1] text-xs">
       <div className="bg-[#072a47]/60 py-3">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-3 sm:px-6">
           <span className="font-bold uppercase tracking-wider text-white">

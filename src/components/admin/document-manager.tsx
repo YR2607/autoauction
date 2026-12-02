@@ -70,10 +70,10 @@ export function DocumentManager({
         <input
           ref={titleInput}
           placeholder="Document title"
-          className="w-full rounded-none border border-[#cbd5e1] px-3 py-1.5 text-xs"
+          className="w-full rounded-none border border-[#d8c9aa] px-3 py-1.5 text-xs"
         />
         <div className="flex items-center gap-2">
-          <select ref={kindInput} className="flex-1 rounded-none border border-[#cbd5e1] px-2 py-1.5 text-xs">
+          <select ref={kindInput} className="flex-1 rounded-none border border-[#d8c9aa] px-2 py-1.5 text-xs">
             <option value="inspection">Inspection report</option>
             <option value="registration">Registration</option>
             <option value="ownership">Ownership</option>
@@ -91,7 +91,7 @@ export function DocumentManager({
 
       <ul className="mt-4 space-y-2">
         {documents.map((d) => (
-          <li key={d.id} className="flex items-center gap-2 rounded-none border border-[#cbd5e1] px-3 py-2 text-xs">
+          <li key={d.id} className="flex items-center gap-2 rounded-none border border-[#d8c9aa] px-3 py-2 text-xs">
             <FileText className="h-4 w-4 shrink-0 text-[#64748b]" />
             <div className="min-w-0 flex-1">
               <a href={`/api/documents/${d.id}`} target="_blank" className="block truncate font-bold text-[#0b3b60] hover:underline">

@@ -4,6 +4,7 @@ import { db, schema } from "@/lib/db";
 import { eq } from "drizzle-orm";
 import { ProfileForm } from "@/components/account/profile-form";
 import type { Metadata } from "next";
+import { PageHeading } from "@/components/ui/arabic-accent";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Profile" };
@@ -19,7 +20,7 @@ export default async function ProfilePage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold">Profile</h1>
+      <PageHeading title="Profile" arabic="الملف الشخصي" />
       <p className="mt-1 text-sm text-muted">{user.email}</p>
       <div className="mt-6 max-w-lg">
         <ProfileForm

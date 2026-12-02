@@ -39,7 +39,7 @@ export default function AdminAuctionsPage() {
       <Card className="mt-4 overflow-x-auto rounded-none">
         <table className="w-full min-w-[820px] text-xs">
           <thead>
-            <tr className="border-b border-[#cbd5e1] bg-[#f8fafc] text-left uppercase tracking-wider text-[#64748b]">
+            <tr className="border-b border-[#d8c9aa] bg-[#fbf8f1] text-left uppercase tracking-wider text-[#64748b]">
               <th className="px-4 py-2.5 font-bold">Vehicle</th>
               <th className="px-4 py-2.5 font-bold">Status</th>
               <th className="px-4 py-2.5 font-bold">Current / Start</th>
@@ -48,9 +48,9 @@ export default function AdminAuctionsPage() {
               <th className="px-4 py-2.5 font-bold">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#f1f5f9]">
+          <tbody className="divide-y divide-[#eadfc7]">
             {rows.map((r) => (
-              <tr key={r.auction.id} className="hover:bg-[#f8fafc]">
+              <tr key={r.auction.id} className="hover:bg-[#fbf8f1]">
                 <td className="px-4 py-2.5">
                   <Link href={`/admin/vehicles/${r.vehicle.id}`} className="font-bold text-[#0b3b60] hover:underline">
                     {r.vehicle.year} {r.vehicle.make} {r.vehicle.model}

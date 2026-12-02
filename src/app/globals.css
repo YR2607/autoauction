@@ -3,13 +3,15 @@
 @theme {
   --color-graphite: #1e293b;
   --color-ink: #07223d;
-  --color-surface: #ffffff;
-  --color-bg: #eaedf1;
+  --color-surface: #fffdf8;
+  --color-bg: #f2eee6;
   --color-primary: #0b3b60;
   --color-primary-dark: #072a47;
   --color-primary-soft: #e2eaf2;
   --color-muted: #64748b;
-  --color-line: #cbd5e1;
+  --color-line: #d8c9aa;
+  --color-champagne: #d5aa48;
+  --color-sand: #f2eee6;
   --color-success: #15803d;
   --color-warning: #f59e0b;
   --color-error: #dc2626;
@@ -20,8 +22,8 @@
   --color-copart-navy: #051a2e;
   --color-copart-amber: #ffb81c;
   --color-copart-amber-dark: #e5a519;
-  --color-copart-border: #cbd5e1;
-  --color-copart-gray: #eaedf1;
+  --color-copart-border: #d8c9aa;
+  --color-copart-gray: #f2eee6;
 
   --font-display: var(--font-roboto), Arial, Helvetica, sans-serif;
   --font-sans: var(--font-roboto), Arial, Helvetica, sans-serif;
@@ -43,7 +45,7 @@ html {
 }
 
 body {
-  background: #eaedf1;
+  background: #f2eee6;
   color: #1e293b;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -80,7 +82,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d8c9aa;
   border-radius: 2px;
 }
 
@@ -105,4 +107,61 @@ h1, h2, h3, h4, .font-display {
 
 .tnum {
   font-variant-numeric: tabular-nums;
+}
+
+.panel-warm {
+  border: 1px solid #d8c9aa;
+  background: #fffdf8;
+  box-shadow: 0 1px 0 rgba(154, 107, 37, 0.08);
+}
+
+.panel-warm-muted {
+  border: 1px solid #d8c9aa;
+  background: #fbf8f1;
+}
+
+.gold-hairline {
+  border-color: #eadfc7;
+}
+
+.arabic-accent {
+  font-family: "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  letter-spacing: 0;
+}
+
+.islamic-star {
+  position: relative;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.islamic-star::before,
+.islamic-star::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1px solid currentColor;
+}
+
+.islamic-star::before {
+  transform: rotate(45deg);
+}
+
+.islamic-star::after {
+  transform: rotate(0deg);
+}
+
+.islamic-star-sm {
+  width: 9px;
+  height: 9px;
+}
+
+.mashrabiya-lattice {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(216, 173, 74, 0.16) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(216, 173, 74, 0.12) 0 1px, transparent 1px 14px);
 }

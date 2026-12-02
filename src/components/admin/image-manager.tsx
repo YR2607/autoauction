@@ -61,7 +61,7 @@ export function ImageManager({
       {err && <p className="mt-2 text-xs font-semibold text-error">{err}</p>}
       <div className="mt-4 grid grid-cols-3 gap-2">
         {images.map((img, idx) => (
-          <div key={img.id} className="group relative aspect-[4/3] overflow-hidden rounded-none border border-[#cbd5e1] bg-[#f8fafc]">
+          <div key={img.id} className="group relative aspect-[4/3] overflow-hidden rounded-none border border-[#d8c9aa] bg-[#fbf8f1]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img.url} alt="" className="h-full w-full object-cover" />
             {img.isCover && (

@@ -42,14 +42,14 @@ export function Drawer({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="anim-drawer absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white shadow-pop outline-none"
+        className="anim-drawer absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-[#fffdf8] shadow-pop outline-none"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 id={titleId} className="font-display text-base font-bold">{title}</h2>
           <button
             onClick={onClose}
             aria-label={`Close ${title.toLowerCase()}`}
-            className="rounded-none p-2 text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0b3b60]"
+            className="rounded-none p-2 text-[#64748b] hover:bg-[#fbf8f1] hover:text-[#0b3b60]"
           >
             <X className="h-5 w-5" aria-hidden />
           </button>

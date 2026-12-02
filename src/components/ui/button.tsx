@@ -10,9 +10,9 @@ const variants: Record<Variant, string> = {
   secondary:
     "bg-[#ffb81c] text-[#051a2e] hover:bg-[#e5a519] border border-[#d4960d] font-bold active:bg-[#c98e0c]",
   outline:
-    "border border-[#cbd5e1] bg-white text-[#1e293b] hover:bg-[#f1f5f9] hover:border-[#94a3b8] active:bg-[#e2e8f0]",
+    "border border-[#d8c9aa] bg-[#fffdf8] text-[#1e293b] hover:bg-[#fbf8f1] hover:border-[#b9872f] active:bg-[#f3e5bd]",
   ghost:
-    "text-[#0b3b60] hover:bg-[#e2eaf2] active:bg-[#cbd5e1]",
+    "text-[#0b3b60] hover:bg-[#f3e5bd] active:bg-[#eadfc7]",
   danger:
     "bg-[#cc0000] text-white hover:bg-[#990000] border border-[#990000] active:bg-[#770000]",
   dark:
@@ -70,7 +70,7 @@ export const IconButton = forwardRef<
       "inline-flex h-8 w-8 items-center justify-center rounded-none transition-colors border",
       "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0b3b60]",
       "disabled:pointer-events-none disabled:opacity-50",
-      tone === "light" && "bg-white text-[#1e293b] border-[#cbd5e1] hover:bg-[#f1f5f9]",
+      tone === "light" && "bg-[#fffdf8] text-[#1e293b] border-[#d8c9aa] hover:bg-[#fbf8f1]",
       tone === "dark" && "bg-[#0b3b60] text-white border-[#072a47] hover:bg-[#072a47]",
       tone === "glass" && "bg-[#051a2e]/80 text-white border-white/20 hover:bg-[#051a2e]",
       className,

@@ -7,6 +7,7 @@ import { Countdown } from "@/components/auctions/countdown";
 import Link from "next/link";
 import { formatMoney, type Currency } from "@/lib/currency";
 import type { Metadata } from "next";
+import { PageHeading } from "@/components/ui/arabic-accent";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Dashboard | AutoAuction" };
@@ -42,17 +43,17 @@ export default async function AccountPage() {
     <div>
       {/* account summary bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#0b3b60] pb-2">
-        <h1 className="text-xl font-bold uppercase tracking-wider text-[#0b3b60]">Member Dashboard</h1>
+        <PageHeading title="Member Dashboard" arabic="لوحة الحساب" titleClassName="text-xl" />
         <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">{user.email}</p>
       </div>
 
       {/* stats — inline data line, no boxes */}
-      <div className="mt-2 flex flex-wrap items-baseline gap-x-7 gap-y-3 border-b border-[#cbd5e1] pb-4">
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-7 gap-y-3 border-b border-[#d8c9aa] pb-4">
         {STATS.map((s, i) => {
           const v = s.get(d);
           return (
             <Link key={s.key} href={s.href} className="group flex items-baseline gap-2">
-              {i > 0 && <span className="mr-5 hidden h-6 w-px bg-[#cbd5e1] sm:block" aria-hidden />}
+              {i > 0 && <span className="mr-5 hidden h-6 w-px bg-[#d8c9aa] sm:block" aria-hidden />}
               <span className={`tnum text-[26px] font-black leading-none ${v === 0 && s.key === "outbid" ? "text-[#94a3b8]" : s.num}`}>
                 {v}
               </span>
@@ -67,7 +68,7 @@ export default async function AccountPage() {
       <div className="mt-4 grid gap-4 lg:grid-cols-[7fr_5fr]">
         {/* Active bids — catalog rows */}
         <Card className="rounded-none">
-          <div className="flex items-center justify-between border-b border-[#cbd5e1] bg-[#f8fafc] px-4 py-2.5">
+          <div className="flex items-center justify-between border-b border-[#d8c9aa] bg-[#fbf8f1] px-4 py-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#0b3b60]">
               Active Bids <span className="ml-1 text-[#64748b]">({liveBids.length})</span>
             </h2>
@@ -76,7 +77,7 @@ export default async function AccountPage() {
           {liveBids.length === 0 ? (
             <p className="px-4 py-6 text-center text-xs text-[#64748b]">No active bids. <Link href="/auctions" className="font-bold text-[#0b3b60] underline">Browse live auctions</Link>.</p>
           ) : (
-            <ul className="divide-y divide-[#f1f5f9]">
+            <ul className="divide-y divide-[#eadfc7]">
               {liveBids.slice(0, 5).map((e) => {
                 const leading = e.auction.highestBidderId === user.id;
                 return (
@@ -129,7 +130,7 @@ export default async function AccountPage() {
 
         {/* Recent activity — compact log */}
         <Card className="rounded-none">
-          <div className="flex items-center justify-between border-b border-[#cbd5e1] bg-[#f8fafc] px-4 py-2.5">
+          <div className="flex items-center justify-between border-b border-[#d8c9aa] bg-[#fbf8f1] px-4 py-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#0b3b60]">Recent Activity</h2>
             <Link href="/account/notifications" className="text-xs font-bold text-[#0b3b60] hover:underline">
               All {d.unread > 0 && `(${d.unread} new)`}
@@ -138,7 +139,7 @@ export default async function AccountPage() {
           {d.recentNotifications.length === 0 ? (
             <p className="px-4 py-6 text-center text-xs text-[#64748b]">No recent notifications.</p>
           ) : (
-            <ul className="divide-y divide-[#f1f5f9]">
+            <ul className="divide-y divide-[#eadfc7]">
               {d.recentNotifications.map((n) => (
                 <li key={n.id} className="px-4 py-2 text-xs">
                   <div className="flex items-baseline justify-between gap-3">

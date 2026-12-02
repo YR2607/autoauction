@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={roboto.variable}>
-      <body className="font-sans antialiased text-[#1e293b] bg-[#eaedf1]">
+      <body className="font-sans antialiased text-[#1e293b] bg-[#f2eee6]">
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

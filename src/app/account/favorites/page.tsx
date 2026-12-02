@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/ui/empty";
 import { Card } from "@/components/ui/card";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { PageHeading } from "@/components/ui/arabic-accent";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Watchlist | AutoAuction" };
@@ -16,9 +17,9 @@ export default async function FavoritesPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3 mb-4">
+      <div className="flex items-center justify-between border-b border-[#d8c9aa] pb-3 mb-4">
         <div>
-          <h1 className="text-xl font-bold uppercase tracking-wider text-[#0b3b60]">Vehicle Watchlist</h1>
+          <PageHeading title="Vehicle Watchlist" arabic="قائمة المتابعة" titleClassName="text-xl" />
           <p className="mt-0.5 text-xs text-[#64748b]">Saved vehicles and bookmarked lots for monitoring.</p>
         </div>
         <span className="text-xs font-bold text-[#64748b]">Total Lots: {items.length}</span>
@@ -35,23 +36,23 @@ export default async function FavoritesPage() {
         <Card className="mt-4 overflow-x-auto rounded-none">
           <table className="w-full min-w-[640px] text-xs">
             <thead>
-              <tr className="border-b border-[#cbd5e1] bg-[#f8fafc] text-left uppercase tracking-wider text-[#64748b]">
+              <tr className="border-b border-[#d8c9aa] bg-[#fbf8f1] text-left uppercase tracking-wider text-[#64748b]">
                 <th className="px-4 py-2.5 font-bold">Vehicle</th>
                 <th className="px-4 py-2.5 font-bold">Mileage</th>
                 <th className="px-4 py-2.5 font-bold">Fuel / Trans</th>
                 <th className="px-4 py-2.5 font-bold">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f1f5f9]">
+            <tbody className="divide-y divide-[#eadfc7]">
               {items.map((r) => (
-                <tr key={r.vehicle.id} className="hover:bg-[#f8fafc]">
+                <tr key={r.vehicle.id} className="hover:bg-[#fbf8f1]">
                   <td className="px-4 py-3">
                     <Link href={`/vehicles/${r.vehicle.slug}`} className="flex items-center gap-3 hover:underline">
                       {r.coverUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={r.coverUrl} alt="" className="h-10 w-16 shrink-0 rounded-none object-cover" />
                       ) : (
-                        <span className="h-10 w-16 shrink-0 rounded-none bg-[#e2e8f0]" />
+                        <span className="h-10 w-16 shrink-0 rounded-none bg-[#eadfc7]" />
                       )}
                       <div>
                         <p className="font-bold text-[#0b3b60]">{r.vehicle.year} {r.vehicle.make} {r.vehicle.model}</p>

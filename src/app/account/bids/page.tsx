@@ -8,6 +8,7 @@ import { Countdown } from "@/components/auctions/countdown";
 import { formatMoney, type Currency } from "@/lib/currency";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { PageHeading } from "@/components/ui/arabic-accent";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "My Bids | AutoAuction" };
@@ -26,7 +27,7 @@ export default async function MyBidsPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-bold uppercase tracking-wider text-[#0b3b60]">My Bids</h1>
+      <PageHeading title="My Bids" arabic="مزايداتي" titleClassName="text-xl" />
       {items.length === 0 ? (
         <EmptyState
           className="mt-4"
@@ -38,7 +39,7 @@ export default async function MyBidsPage() {
         <Card className="mt-4 overflow-x-auto rounded-none">
           <table className="w-full min-w-[640px] text-xs">
             <thead>
-              <tr className="border-b border-[#cbd5e1] bg-[#f8fafc] text-left uppercase tracking-wider text-[#64748b]">
+              <tr className="border-b border-[#d8c9aa] bg-[#fbf8f1] text-left uppercase tracking-wider text-[#64748b]">
                 <th className="px-4 py-2.5 font-bold">Vehicle</th>
                 <th className="px-4 py-2.5 font-bold">My Bid</th>
                 <th className="px-4 py-2.5 font-bold">Current</th>
@@ -46,7 +47,7 @@ export default async function MyBidsPage() {
                 <th className="px-4 py-2.5 font-bold">Time Left</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f1f5f9]">
+            <tbody className="divide-y divide-[#eadfc7]">
               {items.map((r) => {
                 const myStatus =
                   r.auction.status === "LIVE"
@@ -69,14 +70,14 @@ export default async function MyBidsPage() {
                         : "neutral";
 
                 return (
-                  <tr key={r.auction.id} className="hover:bg-[#f8fafc]">
+                  <tr key={r.auction.id} className="hover:bg-[#fbf8f1]">
                     <td className="px-4 py-3">
                       <Link href={`/vehicles/${r.vehicle.slug}`} className="flex items-center gap-3 hover:underline">
                         {r.coverUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={r.coverUrl} alt="" className="h-10 w-16 shrink-0 rounded-none object-cover" />
                         ) : (
-                          <span className="h-10 w-16 shrink-0 rounded-none bg-[#e2e8f0]" />
+                          <span className="h-10 w-16 shrink-0 rounded-none bg-[#eadfc7]" />
                         )}
                         <div>
                           <p className="font-bold text-[#0b3b60]">{r.vehicle.year} {r.vehicle.make} {r.vehicle.model}</p>

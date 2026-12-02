@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Drawer } from "@/components/ui/drawer";
 import { FilterChip } from "@/components/ui/chip";
 import { SlidersHorizontal, Search, RotateCcw, Filter, ChevronRight } from "lucide-react";
+import { ArabicLabel } from "@/components/ui/arabic-accent";
 
 export type FilterOptions = {
   makes: string[];
@@ -51,12 +52,12 @@ function FilterGroup({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border-b border-[#e2e8f0] last:border-b-0">
+    <div className="border-b border-[#eadfc7] last:border-b-0">
       <button
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        className="flex w-full cursor-pointer items-center justify-between px-3.5 py-3 text-left text-[13px] font-semibold text-[#1e293b] transition-colors hover:bg-[#f8fafc]"
+        className="flex w-full cursor-pointer items-center justify-between px-3.5 py-3 text-left text-[13px] font-semibold text-[#1e293b] transition-colors hover:bg-[#fbf8f1]"
       >
         <span className="flex min-w-0 items-baseline gap-2">
           {label}
@@ -111,11 +112,12 @@ export function FiltersPanel({
   const liveOnly = g("auctionStatus") === "LIVE";
 
   return (
-    <div className="overflow-hidden rounded-none border border-[#cbd5e1] bg-white">
+    <div className="overflow-hidden rounded-none border border-[#d8c9aa] bg-[#fffdf8]">
       <div className="flex items-center justify-between border-b-2 border-[#ffb81c] bg-[#0b3b60] px-3.5 py-2.5 text-white">
         <div className="flex items-center gap-1.5 font-black uppercase tracking-wider text-xs">
           <Filter className="h-3.5 w-3.5 text-[#ffb81c]" />
           <span>Search Filters</span>
+          <ArabicLabel className="text-[11px] text-[#e5c878]">الفلاتر</ArabicLabel>
         </div>
         <button
           type="button"
@@ -127,14 +129,14 @@ export function FiltersPanel({
       </div>
 
       {total != null && (
-        <p className="border-b border-[#e2e8f0] px-3.5 py-2.5 text-[11.5px] font-semibold text-[#64748b]">
+        <p className="border-b border-[#eadfc7] px-3.5 py-2.5 text-[11.5px] font-semibold text-[#64748b]">
           Found <span className="font-black text-[#0b3b60]">{total}</span> lot{total === 1 ? "" : "s"}
         </p>
       )}
 
       {/* keyword */}
       <form
-        className="border-b border-[#e2e8f0] px-3.5 py-3"
+        className="border-b border-[#eadfc7] px-3.5 py-3"
         onSubmit={(e) => {
           e.preventDefault();
           apply({ q });
@@ -252,8 +254,8 @@ export function FiltersPanel({
 
       {/* checkbox toggles */}
       {!hideQuickToggles && (
-      <div className="border-t border-[#e2e8f0]">
-        <label className="flex cursor-pointer items-center justify-between px-3.5 py-3 text-[13px] font-semibold text-[#1e293b] transition-colors hover:bg-[#f8fafc]">
+      <div className="border-t border-[#eadfc7]">
+        <label className="flex cursor-pointer items-center justify-between px-3.5 py-3 text-[13px] font-semibold text-[#1e293b] transition-colors hover:bg-[#fbf8f1]">
           Buy Now only
           <input
             type="checkbox"
@@ -262,7 +264,7 @@ export function FiltersPanel({
             className="h-4 w-4 cursor-pointer accent-[#0b3b60]"
           />
         </label>
-        <label className="flex cursor-pointer items-center justify-between border-t border-[#e2e8f0] px-3.5 py-3 text-[13px] font-semibold text-[#1e293b] transition-colors hover:bg-[#f8fafc]">
+        <label className="flex cursor-pointer items-center justify-between border-t border-[#eadfc7] px-3.5 py-3 text-[13px] font-semibold text-[#1e293b] transition-colors hover:bg-[#fbf8f1]">
           Live auctions only
           <input
             type="checkbox"
@@ -274,7 +276,7 @@ export function FiltersPanel({
       </div>
       )}
 
-      <div className="border-t border-[#e2e8f0] p-3">
+      <div className="border-t border-[#eadfc7] p-3">
         <Button
           variant="outline"
           className="w-full text-xs font-bold uppercase"
@@ -318,7 +320,7 @@ export function CatalogToolbar({
   }
 
   return (
-    <div className="space-y-2 border border-[#cbd5e1] bg-white p-3 rounded-none">
+    <div className="space-y-2 border border-[#d8c9aa] bg-[#fffdf8] p-3 rounded-none">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-bold text-[#0b3b60]">
           Total Lots Found: <span className="text-[#051a2e] font-black">{total}</span>
@@ -350,7 +352,7 @@ export function CatalogToolbar({
         </div>
       </div>
       {active.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-[#f1f5f9] pt-2">
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-[#eadfc7] pt-2">
           {active.map((k) => (
             <FilterChip key={k} label={FILTER_LABELS[k](g(k))} onRemove={() => remove(k)} />
           ))}
@@ -385,12 +387,12 @@ export function CatalogLayout({
   return (
     <div className="grid gap-4 lg:grid-cols-[250px_1fr]">
       <aside className="hidden lg:block">
-        <div className="sticky top-[118px] max-h-[calc(100vh-134px)] overflow-y-auto bg-[#eaedf1] pt-3">
+        <div className="sticky top-[118px] max-h-[calc(100vh-134px)] overflow-y-auto bg-[#f2eee6] pt-3">
           <FiltersPanel options={options} current={current} total={total} basePath={basePath} hideQuickToggles={hideQuickToggles} />
         </div>
       </aside>
       <div className="min-w-0">
-        <div className="sticky top-[118px] z-30 bg-[#eaedf1] pt-3 pb-4 -mt-3">
+        <div className="sticky top-[118px] z-30 bg-[#f2eee6] pt-3 pb-4 -mt-3">
           <CatalogToolbar total={total} current={current} basePath={basePath} onOpenFilters={() => setOpen(true)} />
         </div>
         {children}

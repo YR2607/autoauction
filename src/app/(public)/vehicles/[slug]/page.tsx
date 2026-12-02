@@ -7,6 +7,7 @@ import { BuyNowButton } from "@/components/vehicles/buy-now-button";
 import { FavoriteButton } from "@/components/vehicles/favorite-button";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { ArabicStar, ArabicLabel, SectionHeading } from "@/components/ui/arabic-accent";
 import { getVehicleBySlug, similarVehicles } from "@/features/vehicles/queries";
 import { buyNowAvailable } from "@/features/vehicles/availability";
 import { publicAuctionState } from "@/features/auctions/engine";
@@ -108,7 +109,7 @@ export default async function VehiclePage({
   ].filter(Boolean) as { label: string; value: string }[];
 
   return (
-    <div className="min-h-screen bg-[#eaedf1] text-[#1e293b]">
+    <div className="min-h-screen bg-[#f2eee6] text-[#1e293b]">
       <SiteHeader />
 
       <main className="mx-auto max-w-7xl px-3 py-4 sm:px-6">
@@ -122,7 +123,7 @@ export default async function VehiclePage({
           ]}
         />
 
-        <div className="mb-4 rounded-none border border-[#cbd5e1] bg-white p-3.5">
+        <div className="mb-4 rounded-none panel-warm p-3.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
@@ -130,12 +131,12 @@ export default async function VehiclePage({
                   Lot {lotFormatted}
                 </span>
                 {v.fuelType && (
-                  <span className="rounded-none border border-[#cbd5e1] bg-[#f8fafc] px-2 py-0.5 text-xs font-bold uppercase text-[#334155]">
+                  <span className="rounded-none border border-[#d8c9aa] bg-[#fbf8f1] px-2 py-0.5 text-xs font-bold uppercase text-[#334155]">
                     {v.fuelType}
                   </span>
                 )}
                 {v.transmission && (
-                  <span className="rounded-none border border-[#cbd5e1] bg-[#f8fafc] px-2 py-0.5 text-xs font-bold uppercase text-[#334155]">
+                  <span className="rounded-none border border-[#d8c9aa] bg-[#fbf8f1] px-2 py-0.5 text-xs font-bold uppercase text-[#334155]">
                     {v.transmission}
                   </span>
                 )}
@@ -143,6 +144,9 @@ export default async function VehiclePage({
               <h1 className="mt-2 text-2xl font-black uppercase tracking-tight text-[#0b3b60]">
                 {title}
               </h1>
+              <ArabicLabel className="mt-1 inline-block text-[12px]">
+                تفاصيل المركبة
+              </ArabicLabel>
               <p className="mt-1 flex flex-wrap items-center gap-x-4 text-xs text-[#64748b]">
                 <span className="font-bold text-[#334155]">VIN: {vinShown}</span>
                 {v.locationCity && (
@@ -160,14 +164,14 @@ export default async function VehiclePage({
 
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0">
-            <div className="rounded-none border border-[#cbd5e1] bg-white p-2.5">
+            <div className="rounded-none panel-warm p-2.5">
               <Gallery images={images.map((i) => i.url)} alt={`${title} ${v.year}`} />
             </div>
 
             {facts.length > 0 && (
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {facts.map((f) => (
-                  <div key={f.label} className="rounded-none border border-[#cbd5e1] bg-white p-2.5">
+                  <div key={f.label} className="rounded-none panel-warm p-2.5">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
                       {f.label}:
                     </p>
@@ -181,15 +185,15 @@ export default async function VehiclePage({
             <ConditionCard v={v} />
 
             {v.description && (
-              <div className="mt-3 rounded-none border border-[#cbd5e1] bg-white p-3.5">
-                <h2 className="border-b border-[#cbd5e1] pb-1.5 text-xs font-bold uppercase tracking-wider text-[#0b3b60]">
-                  Vehicle Description
-                </h2>
+              <div className="mt-3 rounded-none panel-warm p-3.5">
+                <div className="border-b border-[#eadfc7] pb-1.5">
+                  <SectionHeading title="Vehicle Description" arabic="وصف المركبة" />
+                </div>
                 <p className="mt-2.5 whitespace-pre-line text-xs leading-relaxed text-[#334155]">
                   {v.description}
                 </p>
                 {v.serviceHistory && (
-                  <p className="mt-2.5 border-t border-[#f1f5f9] pt-2 text-xs text-[#64748b]">
+                  <p className="mt-2.5 border-t border-[#eadfc7] pt-2 text-xs text-[#64748b]">
                     <b className="text-[#1e293b]">Service History:</b> {v.serviceHistory}
                   </p>
                 )}
@@ -197,10 +201,10 @@ export default async function VehiclePage({
             )}
 
             {docs.length > 0 && (
-              <div className="mt-3 rounded-none border border-[#cbd5e1] bg-white p-3.5">
-                <h2 className="border-b border-[#cbd5e1] pb-1.5 text-xs font-bold uppercase tracking-wider text-[#0b3b60]">
-                  Documents and Certification
-                </h2>
+              <div className="mt-3 rounded-none panel-warm p-3.5">
+                <div className="border-b border-[#eadfc7] pb-1.5">
+                  <SectionHeading title="Documents and Certification" arabic="المستندات" />
+                </div>
                 <ul className="mt-2.5 space-y-1.5">
                   {docs.map((d) => (
                     <li key={d.id}>
@@ -217,19 +221,17 @@ export default async function VehiclePage({
             )}
 
             {auction && bidHistory.length > 0 && (
-              <div className="mt-3 rounded-none border border-[#cbd5e1] bg-white">
-                <div className="border-b border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#0b3b60]">
-                    Bid History
-                  </h2>
+              <div className="mt-3 rounded-none panel-warm">
+                <div className="border-b border-[#eadfc7] bg-[#fbf8f1] px-3.5 py-2">
+                  <SectionHeading title="Bid History" arabic="سجل المزايدات" />
                 </div>
-                <ul className="divide-y divide-[#f1f5f9]">
+                <ul className="divide-y divide-[#eadfc7]">
                   {bidHistory.map((b, i) => (
                     <li key={b.bid.id} className="flex items-center justify-between px-3.5 py-1.5 text-xs">
                       <div className="flex items-center gap-2">
                         <span
                           className={`flex h-4 w-4 items-center justify-center rounded-none text-[9px] font-bold ${
-                            i === 0 ? "bg-[#15803d] text-white" : "bg-[#f1f5f9] text-[#64748b]"
+                            i === 0 ? "bg-[#15803d] text-white" : "bg-[#fbf8f1] text-[#64748b]"
                           }`}
                         >
                           {i + 1}
@@ -286,9 +288,11 @@ export default async function VehiclePage({
                 </div>
               )}
 
-              <div className="rounded-none border border-[#cbd5e1] bg-white p-3.5 text-xs text-[#64748b] space-y-1.5">
-                <div className="text-[#0b3b60] font-bold uppercase tracking-wider text-[11px] border-b border-[#f1f5f9] pb-1.5 mb-1.5">
-                  Auction Guarantee and Verification
+              <div className="rounded-none panel-warm p-3.5 text-xs text-[#64748b] space-y-1.5">
+                <div className="mb-1.5 flex items-center gap-2 border-b border-[#eadfc7] pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0b3b60]">
+                  <ArabicStar className="islamic-star-sm text-[#b9872f]" />
+                  <span>Auction Guarantee and Verification</span>
+                  <ArabicLabel className="text-[11px]">الضمان والتحقق</ArabicLabel>
                 </div>
                 <p>• Direct consignment from authorized fleets and certified sellers</p>
                 <p>• Verified title transfer documentation and clean paperwork</p>
@@ -299,10 +303,12 @@ export default async function VehiclePage({
         </div>
 
         {similar.length > 0 && (
-          <section className="mt-8 border-t border-[#cbd5e1] pt-5">
-            <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#0b3b60]">
-              Similar Vehicles at Auction
-            </h2>
+          <section className="mt-8 border-t border-[#d8c9aa] pt-5">
+            <SectionHeading
+              title="Similar Vehicles at Auction"
+              arabic="مركبات مشابهة"
+              className="mb-3"
+            />
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {similar.map((sv) => (
                 <VehicleCard key={sv.id} v={sv} />
@@ -360,24 +366,24 @@ function SpecSections({ v, vinShown }: { v: Record<string, unknown>; vinShown: s
   ];
 
   return (
-    <div className="mt-3 rounded-none border border-[#cbd5e1] bg-white p-3.5">
-      <h2 className="border-b border-[#cbd5e1] pb-1.5 text-xs font-bold uppercase tracking-wider text-[#0b3b60]">
-        Technical Specifications
-      </h2>
+    <div className="mt-3 rounded-none panel-warm p-3.5">
+      <div className="border-b border-[#eadfc7] pb-1.5">
+        <SectionHeading title="Technical Specifications" arabic="المواصفات" />
+      </div>
       <div className="mt-3 space-y-3">
         {groups.map((g) => {
           const rows = g.rows.filter(([, val]) => val != null && val !== "");
           if (!rows.length) return null;
           return (
             <div key={g.title}>
-              <h3 className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0b3b60] bg-[#f8fafc] px-2 py-0.5 border-l-2 border-[#0b3b60]">
+              <h3 className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0b3b60] bg-[#fbf8f1] px-2 py-0.5 border-l-2 border-[#0b3b60]">
                 {g.title}
               </h3>
               <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 text-xs">
                 {rows.map(([k, val]) => (
                   <div
                     key={k}
-                    className="flex justify-between gap-4 border-b border-[#f1f5f9] pb-0.5"
+                    className="flex justify-between gap-4 border-b border-[#eadfc7] pb-0.5"
                   >
                     <dt className="text-[#64748b]">{k}:</dt>
                     <dd className="text-right font-bold text-[#1e293b]">{val}</dd>
@@ -410,11 +416,9 @@ function ConditionCard({ v }: { v: Record<string, unknown> }) {
   const hasDamage = (!!damageType && damageType !== "none" && damageType !== "NONE") || !!flood;
 
   return (
-    <div className="mt-3 rounded-none border border-[#cbd5e1] bg-white p-3.5">
-      <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-1.5">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#0b3b60]">
-          Condition and Inspection Report
-        </h2>
+    <div className="mt-3 rounded-none panel-warm p-3.5">
+      <div className="flex items-center justify-between border-b border-[#eadfc7] pb-1.5">
+        <SectionHeading title="Condition and Inspection Report" arabic="تقرير الحالة" />
         <span
           className={`rounded-none px-2 py-0.5 text-[10px] font-bold uppercase text-white ${
             hasDamage ? "bg-[#cc0000]" : "bg-[#15803d]"
@@ -427,7 +431,7 @@ function ConditionCard({ v }: { v: Record<string, unknown> }) {
         {rows.map(([k, val]) => (
           <div
             key={k}
-            className="flex justify-between gap-4 border-b border-[#f1f5f9] pb-0.5"
+            className="flex justify-between gap-4 border-b border-[#eadfc7] pb-0.5"
           >
             <dt className="text-[#64748b]">{k}:</dt>
             <dd className="text-right font-bold text-[#1e293b]">{val}</dd>
@@ -441,12 +445,12 @@ function ConditionCard({ v }: { v: Record<string, unknown> }) {
           </p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {damageType && (
-              <span className="rounded-none border border-[#cbd5e1] bg-white px-2 py-0.5 text-xs font-semibold text-[#1e293b]">
+              <span className="rounded-none panel-warm px-2 py-0.5 text-xs font-semibold text-[#1e293b]">
                 {damageType}
               </span>
             )}
             {flood && (
-              <span className="rounded-none border border-[#cbd5e1] bg-white px-2 py-0.5 text-xs font-semibold text-[#dc2626]">
+              <span className="rounded-none panel-warm px-2 py-0.5 text-xs font-semibold text-[#dc2626]">
                 Flood / Water Damage
               </span>
             )}
@@ -454,7 +458,7 @@ function ConditionCard({ v }: { v: Record<string, unknown> }) {
         </div>
       )}
       {typeof v.registrationInfo === "string" && v.registrationInfo && (
-        <p className="mt-2.5 border-t border-[#f1f5f9] pt-1.5 text-xs text-[#64748b]">
+        <p className="mt-2.5 border-t border-[#eadfc7] pt-1.5 text-xs text-[#64748b]">
           <b className="text-[#1e293b]">Registration Information:</b> {v.registrationInfo}
         </p>
       )}

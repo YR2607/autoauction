@@ -26,7 +26,7 @@ export default function AdminVehiclesPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3 mb-4">
+      <div className="flex items-center justify-between border-b border-[#d8c9aa] pb-3 mb-4">
         <div>
           <h1 className="text-xl font-bold uppercase tracking-wider text-[#0b3b60]">Vehicles</h1>
           <p className="mt-0.5 text-xs text-[#64748b]">Total lots: {rows.length}</p>
@@ -39,7 +39,7 @@ export default function AdminVehiclesPage() {
       <Card className="overflow-x-auto rounded-none">
         <table className="w-full min-w-[800px] text-xs">
           <thead>
-            <tr className="border-b border-[#cbd5e1] bg-[#f8fafc] text-left uppercase tracking-wider text-[#64748b]">
+            <tr className="border-b border-[#d8c9aa] bg-[#fbf8f1] text-left uppercase tracking-wider text-[#64748b]">
               <th className="px-4 py-2.5 font-bold">Lot</th>
               <th className="px-4 py-2.5 font-bold">Vehicle</th>
               <th className="px-4 py-2.5 font-bold">Sale Type</th>
@@ -48,9 +48,9 @@ export default function AdminVehiclesPage() {
               <th className="px-4 py-2.5 font-bold">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#f1f5f9]">
+          <tbody className="divide-y divide-[#eadfc7]">
             {rows.map((r) => (
-              <tr key={r.vehicle.id} className="hover:bg-[#f8fafc]">
+              <tr key={r.vehicle.id} className="hover:bg-[#fbf8f1]">
                 <td className="px-4 py-2.5 font-bold text-[#0b3b60]">{r.vehicle.lotNumber}</td>
                 <td className="px-4 py-2.5">
                   <span className="flex items-center gap-2.5">
@@ -58,7 +58,7 @@ export default function AdminVehiclesPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={r.coverUrl} alt="" className="h-9 w-14 shrink-0 rounded-none object-cover" />
                     ) : (
-                      <span className="h-9 w-14 shrink-0 rounded-none bg-[#e2e8f0]" />
+                      <span className="h-9 w-14 shrink-0 rounded-none bg-[#eadfc7]" />
                     )}
                     <span className="font-bold text-[#1e293b]">
                       {r.vehicle.year} {r.vehicle.make} {r.vehicle.model}

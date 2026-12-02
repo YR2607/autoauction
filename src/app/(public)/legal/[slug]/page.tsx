@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { ArabicStar, ArabicLabel } from "@/components/ui/arabic-accent";
 
 const PAGES: Record<string, { title: string; body: string[] }> = {
   terms: {
@@ -41,15 +42,19 @@ export default async function LegalPage({
   const page = PAGES[slug];
   if (!page) notFound();
   return (
-    <div className="min-h-screen bg-[#eaedf1] text-[#1e293b]">
+    <div className="min-h-screen bg-[#f2eee6] text-[#1e293b]">
       <SiteHeader />
       <main className="mx-auto max-w-4xl px-3 py-8 sm:px-6">
-        <div className="border border-[#cbd5e1] bg-white p-6">
-          <div className="border-b border-[#cbd5e1] pb-3 mb-4">
-            <span className="inline-block rounded-none bg-[#f8fafc] border border-[#cbd5e1] px-2 py-0.5 text-[10px] font-bold uppercase text-[#64748b]">
+        <div className="panel-warm p-6">
+          <div className="border-b border-[#eadfc7] pb-3 mb-4">
+            <span className="inline-block rounded-none bg-[#fbf8f1] border border-[#d8c9aa] px-2 py-0.5 text-[10px] font-bold uppercase text-[#64748b]">
               Official Policy
             </span>
-            <h1 className="mt-2 text-xl font-bold uppercase text-[#0b3b60]">{page.title}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <ArabicStar className="text-[#b9872f]" />
+              <h1 className="text-xl font-bold uppercase text-[#0b3b60]">{page.title}</h1>
+              <ArabicLabel>وثيقة رسمية</ArabicLabel>
+            </div>
           </div>
           <div className="space-y-3 text-xs leading-relaxed text-[#334155]">
             {page.body.map((p, i) => (

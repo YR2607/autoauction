@@ -36,10 +36,10 @@ export function CatalogRow({ v }: { v: VehicleCard }) {
   return (
     <Link
       href={`/vehicles/${v.slug}`}
-      className="group grid grid-cols-[120px_1fr] gap-3 border-b border-[#e2e8f0] bg-white px-4 py-3 transition-colors last:border-b-0 hover:bg-[#f8fafc] sm:grid-cols-[150px_1fr_170px_160px] sm:items-center sm:gap-5"
+      className="group grid grid-cols-[120px_1fr] gap-3 border-b border-[#eadfc7] bg-[#fffdf8] px-4 py-3 transition-colors last:border-b-0 hover:bg-[#fbf8f1] sm:grid-cols-[150px_1fr_170px_160px] sm:items-center sm:gap-5"
     >
       {/* photo */}
-      <span className="relative block aspect-[3/2] w-[120px] overflow-hidden bg-[#e2e8f0] sm:w-[150px]">
+      <span className="relative block aspect-[3/2] w-[120px] overflow-hidden bg-[#eadfc7] sm:w-[150px]">
         {v.coverUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -126,7 +126,7 @@ export function CatalogRow({ v }: { v: VehicleCard }) {
       </span>
 
       {/* price / action */}
-      <span className="col-span-2 flex items-center justify-between gap-3 border-t border-[#f1f5f9] pt-2 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
+      <span className="col-span-2 flex items-center justify-between gap-3 border-t border-[#eadfc7] pt-2 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
         <span className="block">
           {price && (
             <span className="tnum block text-[16px] font-black text-[#0b3b60]">
@@ -139,7 +139,7 @@ export function CatalogRow({ v }: { v: VehicleCard }) {
           </span>
         </span>
         {buyNow && (
-          <span className="mt-0 inline-block bg-[#dbeafe] px-3 py-1.5 text-[11px] font-bold text-[#0b3b60] sm:mt-1.5">
+          <span className="mt-0 inline-block bg-[#f3e5bd] px-3 py-1.5 text-[11px] font-bold text-[#0b3b60] sm:mt-1.5">
             Buy Now {buyNow}
           </span>
         )}

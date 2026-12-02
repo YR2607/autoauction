@@ -30,7 +30,7 @@ export function Pagination({
       {page > 1 && (
         <Link
           href={href(page - 1)}
-          className="rounded-none border border-[#cbd5e1] bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0b3b60] hover:bg-[#f1f5f9]"
+          className="rounded-none border border-[#d8c9aa] bg-[#fffdf8] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0b3b60] hover:bg-[#fbf8f1]"
         >
           Previous
         </Link>
@@ -41,7 +41,7 @@ export function Pagination({
       {page < pages && (
         <Link
           href={href(page + 1)}
-          className="rounded-none border border-[#cbd5e1] bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0b3b60] hover:bg-[#f1f5f9]"
+          className="rounded-none border border-[#d8c9aa] bg-[#fffdf8] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0b3b60] hover:bg-[#fbf8f1]"
         >
           Next
         </Link>

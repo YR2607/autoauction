@@ -113,8 +113,8 @@ export function BidPanel({
   );
 
   return (
-    <div className="overflow-hidden rounded-none border-2 border-[#0b3b60] bg-white">
-      <div className="flex items-center justify-between border-b border-[#0b3b60] bg-[#0b3b60] px-4 py-2 text-white">
+    <div className="overflow-hidden rounded-none border border-[#0b3b60] bg-[#fffdf8] shadow-[0_1px_0_rgba(154,107,37,0.08)]">
+      <div className="flex items-center justify-between border-b-2 border-[#d5aa48] bg-[#0b3b60] px-4 py-2 text-white">
         <span className="flex items-center gap-2">
           {live ? (
             <span className="bg-[#cc0000] text-white px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
@@ -131,8 +131,8 @@ export function BidPanel({
         </span>
       </div>
 
-      <div className="p-4 bg-white text-[#1e293b]">
-        <div className="grid grid-cols-2 items-end gap-3 border-b border-[#e2e8f0] pb-3">
+      <div className="p-4 bg-[#fffdf8] text-[#1e293b]">
+        <div className="grid grid-cols-2 items-end gap-3 border-b border-[#eadfc7] pb-3">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
               {st.currentBid != null ? "Current Bid:" : "Starting Price:"}
@@ -187,7 +187,7 @@ export function BidPanel({
                   className={`tnum rounded-none border py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                     amount === v
                       ? "border-[#0b3b60] bg-[#0b3b60] text-white"
-                      : "border-[#cbd5e1] bg-[#f8fafc] text-[#334155] hover:border-[#0b3b60] hover:bg-white"
+                      : "border-[#d8c9aa] bg-[#fbf8f1] text-[#334155] hover:border-[#0b3b60] hover:bg-[#fffdf8]"
                   }`}
                 >
                   {formatMoney(v, st.currency)}
@@ -204,7 +204,7 @@ export function BidPanel({
                   value={Math.floor(amount / 100)}
                   onChange={(e) => setAmount(Math.round(Number(e.target.value) * 100))}
                   aria-label={`Bid amount in ${st.currency}`}
-                  className="tnum h-9 w-full rounded-none border border-[#cbd5e1] bg-white px-3 pr-12 text-sm font-bold text-[#1e293b] outline-none focus:border-[#0b3b60]"
+                  className="tnum h-9 w-full rounded-none border border-[#d8c9aa] bg-white px-3 pr-12 text-sm font-bold text-[#1e293b] outline-none focus:border-[#0b3b60]"
                 />
                 <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#64748b]">
                   {st.currency}
@@ -223,13 +223,13 @@ export function BidPanel({
         )}
 
         {scheduled && (
-          <div className="mt-4 border border-[#cbd5e1] bg-[#f8fafc] p-3 text-center text-xs text-[#64748b]">
+          <div className="mt-4 border border-[#d8c9aa] bg-[#fbf8f1] p-3 text-center text-xs text-[#64748b]">
             Bidding will open when the countdown reaches zero.
           </div>
         )}
 
         {!live && !scheduled && (
-          <div className="mt-4 border border-[#cbd5e1] bg-[#f8fafc] p-3 text-center text-xs text-[#64748b]">
+          <div className="mt-4 border border-[#d8c9aa] bg-[#fbf8f1] p-3 text-center text-xs text-[#64748b]">
             This auction has concluded.
           </div>
         )}

@@ -20,7 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     .all().length;
 
   return (
-    <div className="min-h-screen bg-[#eaedf1] text-[#1e293b]">
+    <div className="min-h-screen bg-[#f2eee6] text-[#1e293b]">
       <header className="sticky top-0 z-40 border-b border-[#072a47] bg-[#0b3b60] text-white">
         <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">

@@ -48,8 +48,8 @@ export function BuyNowButton({
     );
 
   return (
-    <div className="rounded-none border border-[#cbd5e1] bg-white p-4">
-      <div className="flex items-baseline justify-between border-b border-[#f1f5f9] pb-2">
+    <div className="rounded-none panel-warm p-4">
+      <div className="flex items-baseline justify-between border-b border-[#eadfc7] pb-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
           Instant Purchase Price:
         </span>

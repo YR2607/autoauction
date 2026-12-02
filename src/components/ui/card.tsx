@@ -7,7 +7,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-none border border-[#cbd5e1] bg-white shadow-none",
+        "rounded-none panel-warm shadow-none",
         className,
       )}
       {...props}
@@ -18,7 +18,7 @@ export function Card({
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div
-      className={cn("animate-pulse rounded-none bg-[#e2e8f0]", className)}
+      className={cn("animate-pulse rounded-none bg-[#eadfc7]", className)}
     />
   );
 }

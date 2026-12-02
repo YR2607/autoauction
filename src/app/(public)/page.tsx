@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
+import { ArabicStar, SectionHeading } from "@/components/ui/arabic-accent";
 import {
   liveAuctionCards,
   upcomingAuctionCards,
@@ -24,19 +25,26 @@ export default function HomePage() {
   const years = Array.from({ length: 25 }, (_, i) => currentYear - i);
 
   return (
-    <div className="min-h-screen bg-[#eaedf1] text-[#1e293b]">
+    <div className="min-h-screen bg-[#f2eee6] text-[#1e293b]">
       <SiteHeader />
 
       <main>
-        <div className="bg-[#07223d] border-b-4 border-[#ffb81c] text-white">
-          <div className="mx-auto max-w-7xl px-3 py-5 sm:px-6">
-            <div className="border border-[#0b3b60] bg-[#051a2e] p-4">
-              <div className="flex items-center justify-between pb-2">
+        <div className="relative overflow-hidden border-b-4 border-[#d5aa48] bg-[#071f35] text-white">
+          <div aria-hidden="true" className="mashrabiya-lattice absolute inset-0 opacity-35" />
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d5aa48] to-transparent" />
+          <div className="relative mx-auto max-w-7xl px-3 py-5 sm:px-6">
+            <div className="border border-[#31516a] bg-[#051a2e]/95 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+              <div className="flex items-center justify-between border-b border-[#d5aa48]/20 pb-2">
                 <div className="flex items-center gap-2">
-                  <Search className="h-4 w-4 text-[#ffb81c]" />
-                  <h1 className="text-sm font-bold uppercase tracking-wider text-white">
-                    Vehicle Finder
-                  </h1>
+                  <Search className="h-4 w-4 text-[#e5c878]" />
+                  <div>
+                    <h1 className="text-sm font-bold uppercase tracking-wider text-white">
+                      Vehicle Finder
+                    </h1>
+                    <p lang="ar" className="arabic-accent mt-0.5 text-[11px] leading-none text-[#d5aa48]/80">
+                      البحث عن المركبات
+                    </p>
+                  </div>
                 </div>
                 <span className="text-[11px] text-[#86efac] font-bold">
                   Active Catalog
@@ -163,11 +171,14 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="bg-white py-2">
+        <div className="border-b border-[#e3d5b8] bg-[#fbf8f1] py-2">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 sm:px-6 text-xs">
             <div className="flex items-center gap-2">
               <span className="font-bold text-[#0b3b60] uppercase">
                 Categories:
+              </span>
+              <span lang="ar" className="arabic-accent text-[12px] font-semibold text-[#9a6b25]">
+                الفئات
               </span>
               <div className="flex flex-wrap items-center gap-2 font-semibold text-[#0b3b60]">
                 <Link href="/vehicles?bodyType=Sedan" className="hover:underline">
@@ -202,11 +213,9 @@ export default function HomePage() {
         </div>
 
         <section className="mx-auto max-w-7xl px-3 sm:px-6 pt-5 pb-2">
-          <div className="border border-[#cbd5e1] bg-white">
+          <div className="border border-[#d8c9aa] bg-[#fffdf8] shadow-[0_1px_0_rgba(154,107,37,0.08)]">
             <div className="flex items-center justify-between px-4 py-3">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-[#0b3b60]">
-                Live Auctions
-              </h2>
+              <SectionHeading title="Live Auctions" arabic="المزادات المباشرة" />
               <Link
                 href="/auctions"
                 className="text-xs font-bold text-[#0b3b60] hover:underline"
@@ -217,7 +226,7 @@ export default function HomePage() {
 
             <div className="p-3">
               {live.length === 0 ? (
-                <div className="border border-dashed border-[#cbd5e1] p-4 text-center text-xs text-[#64748b]">
+                <div className="border border-dashed border-[#d8c9aa] p-4 text-center text-xs text-[#64748b]">
                   No live auctions active right now.
                 </div>
               ) : (
@@ -233,11 +242,9 @@ export default function HomePage() {
 
         {buyNow.length > 0 && (
           <section className="mx-auto max-w-7xl px-3 sm:px-6 py-2">
-            <div className="border border-[#cbd5e1] bg-white">
+            <div className="border border-[#d8c9aa] bg-[#fffdf8] shadow-[0_1px_0_rgba(154,107,37,0.08)]">
               <div className="flex items-center justify-between px-4 py-3">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#051a2e]">
-                  Buy It Now
-                </h2>
+                <SectionHeading title="Buy It Now" arabic="اشترِ الآن" />
                 <Link
                   href="/buy-now"
                   className="text-xs font-bold text-[#0b3b60] hover:underline"
@@ -259,11 +266,9 @@ export default function HomePage() {
 
         {upcoming.length > 0 && (
           <section className="mx-auto max-w-7xl px-3 sm:px-6 py-2">
-            <div className="border border-[#cbd5e1] bg-white">
+            <div className="border border-[#d8c9aa] bg-[#fffdf8] shadow-[0_1px_0_rgba(154,107,37,0.08)]">
               <div className="flex items-center justify-between px-4 py-3">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#0b3b60]">
-                  Upcoming Auctions
-                </h2>
+                <SectionHeading title="Upcoming Auctions" arabic="المزادات القادمة" />
                 <Link
                   href="/auctions"
                   className="text-xs font-bold text-[#0b3b60] hover:underline"
@@ -284,11 +289,9 @@ export default function HomePage() {
         )}
 
         <section className="mx-auto max-w-7xl px-3 sm:px-6 py-2">
-          <div className="border border-[#cbd5e1] bg-white">
+          <div className="border border-[#d8c9aa] bg-[#fffdf8] shadow-[0_1px_0_rgba(154,107,37,0.08)]">
             <div className="flex items-center justify-between px-4 py-3">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-[#1e293b]">
-                Featured Inventory
-              </h2>
+              <SectionHeading title="Featured Inventory" arabic="المخزون المميز" />
               <Link
                 href="/vehicles"
                 className="text-xs font-bold text-[#0b3b60] hover:underline"
@@ -309,11 +312,17 @@ export default function HomePage() {
 
         {makes.length > 0 && (
           <section className="mx-auto max-w-7xl px-3 sm:px-6 py-2">
-            <div className="border border-[#cbd5e1] bg-white p-3.5">
+            <div className="border border-[#d8c9aa] bg-[#fffdf8] shadow-[0_1px_0_rgba(154,107,37,0.08)] p-3.5">
               <div className="flex items-center justify-between pb-1 mb-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0b3b60]">
-                  Popular Makes
-                </h3>
+                <div className="flex items-center gap-2">
+                  <ArabicStar className="islamic-star-sm text-[#b9872f]" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0b3b60]">
+                    Popular Makes
+                  </h3>
+                  <span lang="ar" className="arabic-accent text-[12px] leading-none text-[#9a6b25]">
+                    الماركات الشائعة
+                  </span>
+                </div>
                 <Link href="/vehicles" className="text-xs font-bold text-[#0b3b60] hover:underline">
                   All Makes
                 </Link>

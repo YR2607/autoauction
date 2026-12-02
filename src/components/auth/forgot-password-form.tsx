@@ -30,7 +30,7 @@ export function ForgotPasswordForm() {
 
   if (sent) {
     return (
-      <div className="mt-4 rounded-none border border-[#cbd5e1] bg-white p-5 text-xs text-[#334155]">
+      <div className="mt-4 rounded-none panel-warm p-5 text-xs text-[#334155]">
         <p className="font-bold text-[#0b3b60]">Check your inbox.</p>
         <p className="mt-1 text-[#64748b]">
           If an account exists for that email, a reset link is on its way. It expires in 30 minutes.
@@ -43,7 +43,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <form onSubmit={submit} className="mt-4 space-y-3 rounded-none border border-[#cbd5e1] bg-white p-5 text-xs">
+    <form onSubmit={submit} className="mt-4 space-y-3 rounded-none panel-warm p-5 text-xs">
       <div>
         <Label htmlFor="email">Account Email</Label>
         <Input id="email" name="email" type="email" required autoComplete="email" />

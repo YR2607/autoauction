@@ -15,7 +15,7 @@ export function FilterChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-none border border-[#cbd5e1] bg-[#f8fafc] px-2 py-0.5 text-xs font-semibold text-[#1e293b]",
+        "inline-flex items-center gap-1 rounded-none border border-[#d8c9aa] bg-[#fbf8f1] px-2 py-0.5 text-xs font-semibold text-[#1e293b]",
         className,
       )}
     >

@@ -81,8 +81,8 @@ export function ProfileForm({
 
   return (
     <div className="space-y-6">
-      <form onSubmit={submit} className="space-y-4 rounded-none border border-[#cbd5e1] bg-white p-5 text-xs">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-[#0b3b60] border-b border-[#cbd5e1] pb-2">Profile Information</h2>
+      <form onSubmit={submit} className="space-y-4 rounded-none panel-warm p-5 text-xs">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-[#0b3b60] border-b border-[#d8c9aa] pb-2">Profile Information</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <Label>First Name</Label>
@@ -114,8 +114,8 @@ export function ProfileForm({
         <Button type="submit" loading={busy} variant="primary" size="md">Save Profile</Button>
       </form>
 
-      <form onSubmit={changePassword} className="space-y-4 rounded-none border border-[#cbd5e1] bg-white p-5 text-xs">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-[#0b3b60] border-b border-[#cbd5e1] pb-2">Change Password</h2>
+      <form onSubmit={changePassword} className="space-y-4 rounded-none panel-warm p-5 text-xs">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-[#0b3b60] border-b border-[#d8c9aa] pb-2">Change Password</h2>
         <div className="max-w-md space-y-3">
           <div>
             <Label>Current Password</Label>

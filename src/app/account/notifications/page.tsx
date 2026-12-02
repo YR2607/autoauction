@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/ui/empty";
 import { MarkAllRead } from "@/components/account/mark-all-read";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
+import { PageHeading } from "@/components/ui/arabic-accent";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Notifications" };
@@ -18,7 +19,7 @@ export default async function NotificationsPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-2xl font-extrabold">Notifications</h1>
+        <PageHeading title="Notifications" arabic="الإشعارات" />
         {items.some((n) => !n.readAt) && <MarkAllRead />}
       </div>
       {items.length === 0 ? (

@@ -31,7 +31,7 @@ export function FavoriteButton({
         "inline-flex h-8 items-center gap-1.5 rounded-none border px-3 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer",
         fav
           ? "border-[#cc0000] bg-[#cc0000] text-white"
-          : "border-[#cbd5e1] bg-white text-[#0b3b60] hover:bg-[#f1f5f9]",
+          : "border-[#d8c9aa] bg-[#fffdf8] text-[#0b3b60] hover:bg-[#fbf8f1]",
       )}
     >
       <Bookmark className={cn("h-3.5 w-3.5", fav && "fill-current")} />

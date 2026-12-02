@@ -16,7 +16,7 @@ export default function AdminDashboard() {
     <div>
       <h1 className="text-xl font-bold uppercase tracking-wider text-[#0b3b60]">Admin Dashboard</h1>
 
-      <div className="mt-4 flex flex-wrap items-stretch gap-y-3 border-b border-[#cbd5e1] pb-4">
+      <div className="mt-4 flex flex-wrap items-stretch gap-y-3 border-b border-[#d8c9aa] pb-4">
         <Stat label="Vehicles" value={d.vehicles} href="/admin/vehicles" />
         <Stat label="Published" value={d.published} href="/admin/vehicles" />
         <Stat label="Live Auctions" value={d.live} href="/admin/auctions" tone="text-[#cc0000]" />
@@ -54,14 +54,14 @@ export default function AdminDashboard() {
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2 text-xs">
         <Card className="rounded-none">
-          <div className="flex items-center justify-between border-b border-[#cbd5e1] bg-[#f8fafc] px-4 py-2.5">
+          <div className="flex items-center justify-between border-b border-[#d8c9aa] bg-[#fbf8f1] px-4 py-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#0b3b60]">Live Auctions</h2>
             <Link href="/admin/auctions" className="text-xs font-bold text-[#0b3b60] hover:underline">Manage</Link>
           </div>
           {d.liveAuctions.length === 0 ? (
             <p className="px-4 py-6 text-center text-xs text-[#64748b]">Nothing live right now.</p>
           ) : (
-            <ul className="divide-y divide-[#f1f5f9]">
+            <ul className="divide-y divide-[#eadfc7]">
               {d.liveAuctions.map((r) => (
                 <li key={r.auction.id} className="flex items-center justify-between px-4 py-2.5">
                   <Link href={`/vehicles/${r.vehicle.slug}`} className="font-bold text-[#0b3b60] hover:underline">
@@ -79,14 +79,14 @@ export default function AdminDashboard() {
         </Card>
 
         <Card className="rounded-none">
-          <div className="flex items-center justify-between border-b border-[#cbd5e1] bg-[#f8fafc] px-4 py-2.5">
+          <div className="flex items-center justify-between border-b border-[#d8c9aa] bg-[#fbf8f1] px-4 py-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#0b3b60]">Pending Approvals</h2>
             <Link href="/admin/approvals" className="text-xs font-bold text-[#0b3b60] hover:underline">Review</Link>
           </div>
           {d.pendingApprovals.length === 0 ? (
             <p className="px-4 py-6 text-center text-xs text-[#64748b]">Queue is empty.</p>
           ) : (
-            <ul className="divide-y divide-[#f1f5f9]">
+            <ul className="divide-y divide-[#eadfc7]">
               {d.pendingApprovals.map((r) => (
                 <li key={r.auction.id} className="flex items-center justify-between px-4 py-2.5">
                   <span className="font-bold text-[#1e293b]">{r.vehicle.year} {r.vehicle.make} {r.vehicle.model}</span>
@@ -102,7 +102,7 @@ export default function AdminDashboard() {
       </div>
 
       <Card className="mt-4 rounded-none">
-        <div className="flex items-center justify-between border-b border-[#cbd5e1] bg-[#f8fafc] px-4 py-2.5">
+        <div className="flex items-center justify-between border-b border-[#d8c9aa] bg-[#fbf8f1] px-4 py-2.5">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#0b3b60]">Recent Orders</h2>
           <Link href="/admin/orders" className="text-xs font-bold text-[#0b3b60] hover:underline">All Orders</Link>
         </div>
@@ -110,9 +110,9 @@ export default function AdminDashboard() {
           <p className="px-4 py-6 text-center text-xs text-[#64748b]">No orders yet.</p>
         ) : (
           <table className="w-full text-xs">
-            <tbody className="divide-y divide-[#f1f5f9]">
+            <tbody className="divide-y divide-[#eadfc7]">
               {d.recentOrders.map((r) => (
-                <tr key={r.order.id} className="hover:bg-[#f8fafc]">
+                <tr key={r.order.id} className="hover:bg-[#fbf8f1]">
                   <td className="px-4 py-2.5 font-bold text-[#0b3b60]">{r.vehicle.year} {r.vehicle.make} {r.vehicle.model}</td>
                   <td className="px-4 py-2.5 text-[#64748b]">{r.buyer.email}</td>
                   <td className="px-4 py-2.5 font-bold">{formatMoney(r.order.amount, r.order.currency as Currency)}</td>
@@ -131,7 +131,7 @@ function Stat({ label, value, href, tone }: { label: string; value: number; href
   return (
     <Link
       href={href}
-      className="flex items-baseline gap-2 border-l border-[#cbd5e1] px-4 first:border-l-0 first:pl-0 group"
+      className="flex items-baseline gap-2 border-l border-[#d8c9aa] px-4 first:border-l-0 first:pl-0 group"
     >
       <span className={`text-[26px] font-black leading-none ${tone ?? "text-[#0b3b60]"} group-hover:underline`}>
         {value}

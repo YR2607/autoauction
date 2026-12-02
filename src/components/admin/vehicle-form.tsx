@@ -126,7 +126,7 @@ export function VehicleForm({
   return (
     <div>
       {/* stepper */}
-      <ol className="scroll-thin mb-4 flex gap-1 overflow-x-auto rounded-none border border-[#cbd5e1] bg-white p-1.5 text-xs">
+      <ol className="scroll-thin mb-4 flex gap-1 overflow-x-auto rounded-none panel-warm p-1.5 text-xs">
         {STEPS.map((label, i) => (
           <li key={label} className="shrink-0">
             <button
@@ -138,14 +138,14 @@ export function VehicleForm({
                 i === step
                   ? "bg-[#0b3b60] text-white"
                   : i < step
-                    ? "text-[#15803d] hover:bg-[#f1f5f9]"
-                    : "text-[#64748b] hover:bg-[#f1f5f9]",
+                    ? "text-[#15803d] hover:bg-[#fbf8f1]"
+                    : "text-[#64748b] hover:bg-[#fbf8f1]",
               )}
             >
               <span
                 className={cn(
                   "flex h-4 w-4 items-center justify-center rounded-none text-[9px] font-bold",
-                  i === step ? "bg-white/20 text-white" : i < step ? "bg-[#15803d]/15 text-[#15803d]" : "bg-[#f1f5f9] text-[#64748b]",
+                  i === step ? "bg-white/20 text-white" : i < step ? "bg-[#15803d]/15 text-[#15803d]" : "bg-[#f3e5bd] text-[#64748b]",
                 )}
               >
                 {i < step ? <Check className="h-3 w-3" /> : i + 1}
@@ -230,7 +230,7 @@ export function VehicleForm({
                 </div>
               ))}
             </dl>
-            <p className="mt-3 rounded-none border border-[#cbd5e1] bg-[#f8fafc] p-3 text-xs text-[#64748b]">
+            <p className="mt-3 rounded-none border border-[#d8c9aa] bg-[#fbf8f1] p-3 text-xs text-[#64748b]">
               The vehicle is {vehicleId ? "updated in place" : "created as DRAFT"}. Photos, documents
               and auction scheduling are managed on the vehicle page.
             </p>
@@ -274,8 +274,8 @@ export function VehicleForm({
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-none border border-[#cbd5e1] bg-white p-5">
-      <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#0b3b60] border-b border-[#cbd5e1] pb-2">{title}</h2>
+    <section className="rounded-none panel-warm p-5">
+      <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#0b3b60] border-b border-[#d8c9aa] pb-2">{title}</h2>
       {children}
     </section>
   );
@@ -296,7 +296,7 @@ function Field({
 }) {
   if (f.type === "checkbox") {
     return (
-      <label className="flex h-10 items-center gap-2 rounded-none border border-[#cbd5e1] bg-white px-3 text-xs font-semibold text-[#1e293b] transition-colors hover:border-[#0b3b60]">
+      <label className="flex h-10 items-center gap-2 rounded-none panel-warm px-3 text-xs font-semibold text-[#1e293b] transition-colors hover:border-[#0b3b60]">
         <input type="checkbox" name={f.name} defaultChecked={defaultChecked} className="h-3.5 w-3.5 accent-[#0b3b60]" />
         {f.label}
       </label>
