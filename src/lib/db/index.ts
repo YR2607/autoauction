@@ -27,7 +27,7 @@ sqlite.pragma("synchronous = FULL");
 sqlite.pragma("busy_timeout = 5000");
 
 // The database stores password hashes and session tokens — restrict to owner.
-if (!isMemory && fs.existsSync(dbPath)) {
+if (!isMemory && fs.existsSync(/*turbopackIgnore: true*/ dbPath)) {
   try {
     fs.chmodSync(dbPath, 0o600);
   } catch {

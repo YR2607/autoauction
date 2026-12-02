@@ -55,8 +55,9 @@ export async function POST(
   const dir = path.join(docStoreDir(), id);
   fs.mkdirSync(dir, { recursive: true });
   const name = `${randomUUID()}.${ext}`;
-  fs.writeFileSync(path.join(dir, name), buf);
-  fs.chmodSync(path.join(dir, name), 0o600);
+  const filePath = path.join(/*turbopackIgnore: true*/ dir, name);
+  fs.writeFileSync(filePath, buf);
+  fs.chmodSync(filePath, 0o600);
 
   const docId = randomUUID();
   db.insert(schema.vehicleDocuments)
