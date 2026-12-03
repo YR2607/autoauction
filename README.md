@@ -35,5 +35,5 @@ Seed logins (dev only):
   (`/api/auctions/:id/state` refetch on every event).
 - **Scheduler**: `src/instrumentation.ts` ticks every 5 s — promotes/finalizes auctions.
 - **Money**: integer minor units + currency CHAR(3); no floats.
-- Docs: `PRODUCT_SPECIFICATION.md`, `TECHNICAL_ARCHITECTURE.md`,
-  `DATABASE_SCHEMA.md`, `BUSINESS_RULES.md`, `DEVELOPMENT_ROADMAP.md`.
+- Docs: `HANDOVER.md` (start here), `PRODUCT_SPECIFICATION.md`,
+  `TECHNICAL_ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `BUSINESS_RULES.md`.

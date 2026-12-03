@@ -198,7 +198,6 @@ cron schedule installed — this is **not** pre-configured.
 | `docs/STAGING_OPERATIONS_RUNBOOK.md` | Day-to-day operations |
 | `docs/CLIENT_OPEN_DECISIONS.md` | **Open business decisions — read before launch** |
 | `docs/CLIENT_DEMO_GUIDE.md` | Demo walkthrough script |
-| `docs/MILESTONE_7_PUBLIC_STAGING_REPORT.md` | Live staging verification report |
 
 ## 11. Known issues and open items before real production
 

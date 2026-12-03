@@ -30,8 +30,8 @@ keys or passwords into chat or the repo; use an SSH agent or a secret store.
 | 7 | VPS persistent storage ≥10 GB (data, uploads, backups) | ✅ VERIFIED — 69 GB disk |
 | 8 | Firewall: 22/80/443 inbound; **3100 must NOT be public** | ✅ VERIFIED — 3100 loopback-only |
 
-> **Deployed 2026-11-15:** live at https://autoauction.claimonetest.online —
-> see `docs/MILESTONE_7_PUBLIC_STAGING_REPORT.md`. This VPS already ran
+> **Deployed 2026-11-15:** live at https://autoauction.claimonetest.online.
+> This VPS already ran
 > nginx+Certbot for other sites, so a dedicated nginx server block replaced
 > Caddy — same architecture (edge TLS → loopback app on 127.0.0.1:3100).
 > `deploy/Caddyfile` remains the template for a fresh single-app box.
