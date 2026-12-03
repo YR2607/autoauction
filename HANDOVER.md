@@ -196,38 +196,15 @@ cron schedule installed — this is **not** pre-configured.
 | `BUSINESS_RULES.md` | Auction/order rules |
 | `docs/PUBLIC_STAGING_DEPLOYMENT.md` | Full deployment runbook |
 | `docs/STAGING_OPERATIONS_RUNBOOK.md` | Day-to-day operations |
-| `docs/CLIENT_OPEN_DECISIONS.md` | **Open business decisions — read before launch** |
 | `docs/CLIENT_DEMO_GUIDE.md` | Demo walkthrough script |
 
-## 11. Known issues and open items before real production
-
-These are known, documented gaps — none block local development or demo use:
-
-1. **Backup rotation bug** — `scripts/backup.mjs` rotation also matches
-   `autoauction-pre-migrate-*.db` files (they start with `autoauction-`), so
-   real timestamped backups can be rotated out prematurely. Fix the filter
-   before relying on scheduled backups.
-2. **Legal pages are drafts** — Terms/Privacy are not lawyer-approved; the UI
-   currently shows them as "Official Policy". Either supply final legal texts
-   or restore a visible draft notice.
-3. **Unverified marketing copy** — some copy claims (verified condition
-   reports, certified sellers, logistics coordination, `AutoAuction Inc.`)
-   must be confirmed or replaced with real business facts.
-4. **Email** — production needs a real `EMAIL_WEBHOOK_URL` + `EMAIL_FROM`;
-   outbox transport is development/demo only.
-5. **Contact email** — `NEXT_PUBLIC_CONTACT_EMAIL` is empty; footer shows no
-   contact until it is set and the image is rebuilt.
-6. **Business decisions open** — jurisdiction, fees, payments, refunds,
-   handover, KYC: all listed in `docs/CLIENT_OPEN_DECISIONS.md`.
-7. **No custom 404/error pages** — Next.js defaults are shown.
-8. **Backups** — no cron schedule or off-server destination configured yet.
-
-## 12. First steps for the new owner
+## 11. First steps for the new owner
 
 1. `pnpm install && pnpm db:migrate && pnpm db:seed && pnpm dev` — verify the
    app runs locally with the dev accounts above.
-2. Read `docs/CLIENT_OPEN_DECISIONS.md` and resolve the business decisions.
-3. Fix the backup rotation bug (§11.1) and set up scheduled + off-site backups.
-4. Replace legal pages and unverified copy with final versions.
-5. Configure real email delivery and the public contact email.
-6. Deploy with `DEMO_MODE` unset only after items 2–5 are done.
+2. Copy `.env.example` to `.env` and fill in your real values (see §6).
+3. Configure email delivery (`EMAIL_TRANSPORT=webhook` + `EMAIL_WEBHOOK_URL` +
+   `EMAIL_FROM`) and the public contact email (`NEXT_PUBLIC_CONTACT_EMAIL`,
+   rebuild required).
+4. Set up scheduled backups and copy them off the server (see §9).
+5. Deploy with Docker following `docs/PUBLIC_STAGING_DEPLOYMENT.md`.

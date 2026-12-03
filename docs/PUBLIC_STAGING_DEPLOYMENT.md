@@ -234,10 +234,9 @@ Watch for: `scheduler tick failed`, `health check failed`,
 - [ ] Verify the admin account is the intended person only
 - [ ] Real email transport configured (`EMAIL_TRANSPORT=webhook` + URL + FROM)
 - [ ] `NEXT_PUBLIC_CONTACT_EMAIL` = real published contact (rebuild needed)
-- [ ] Legal pages finalized — current ToU/Privacy are drafts (see `docs/CLIENT_OPEN_DECISIONS.md`)
+- [ ] Legal pages reviewed for the operating jurisdiction
 - [ ] Official company details in footer/legal
 - [ ] Backup cron configured + first restore rehearsal done
-- [ ] All items in `docs/CLIENT_OPEN_DECISIONS.md` answered (jurisdiction, fees, payments, refunds, handover)
 - [ ] `ALLOW_LOCALHOST_DEPLOY`, `EMAIL_ALLOW_OUTBOX`, `ALLOW_DEV_SEED` all unset
 - [ ] `DEMO_MODE=1` set on staging (adds a STAGING DEMO banner + `X-Robots-Tag:
       noindex, nofollow` on every response — keeps search engines out); unset

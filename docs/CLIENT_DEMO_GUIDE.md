@@ -87,12 +87,8 @@ The staging database contains synthetic vehicles covering the key states:
   and auction-end updates stream over SSE.
 - **Mobile layout** — resize the browser or open on a phone; the layout is
   responsive with a bottom-sheet-style drawer on small screens.
-- **Draft legal pages** — Terms of Use / Privacy are marked "Draft —
-  pending legal review"; final text depends on the client's answers in
-  `docs/CLIENT_OPEN_DECISIONS.md`.
-- **Not yet in scope** — no payment processing, no KYC, no dealer accounts,
-  no proxy bidding. Those are business decisions documented in
-  `docs/CLIENT_OPEN_DECISIONS.md`.
+- **Scope** — manual order handling by design: no online payment processing,
+  no KYC, no dealer accounts, no proxy bidding.
 
 ## Suggested demo flow
 
