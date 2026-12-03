@@ -40,10 +40,13 @@ if (!ok) {
 }
 console.log(`backup → ${dest} (${size} bytes, integrity ok)`);
 
-// Rotate: keep newest `keep` backups.
+// Rotate: keep newest `keep` backups. Only timestamped backups created by
+// this script participate — pre-migration snapshots
+// (autoauction-pre-migrate-*.db, managed by db:migrate) must not count
+// towards the rotation window, otherwise real backups get deleted early.
 const files = fs
   .readdirSync(destDir)
-  .filter((f) => f.startsWith("autoauction-") && f.endsWith(".db"))
+  .filter((f) => /^autoauction-\d{4}-.*\.db$/.test(f))
   .sort()
   .reverse();
 for (const old of files.slice(keep)) {
